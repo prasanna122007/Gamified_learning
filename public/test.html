@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clear Storage & Test</title>
+</head>
+<body>
+    <h1>LearnQuest - Debug</h1>
+    <button onclick="clearStorage()">Clear Storage & Reload</button>
+    <button onclick="testBackend()">Test Backend</button>
+    <button onclick="testGemini()">Test Gemini AI</button>
+    <div id="result"></div>
+
+    <script>
+        function clearStorage() {
+            localStorage.clear();
+            alert('Storage cleared! Reloading...');
+            window.location.href = '/';
+        }
+
+        async function testBackend() {
+            try {
+                const res = await fetch('http://localhost:5000/api/syllabus');
+                const data = await res.json();
+                document.getElementById('result').innerHTML = `<pre>Backend OK: ${data.length} subjects found</pre>`;
+            } catch (err) {
+                document.getElementById('result').innerHTML = `<pre>Backend Error: ${err.message}</pre>`;
+            }
+        }
+
+        async function testGemini() {
+            try {
+                const res = await fetch('http://localhost:5000/api/ai/message', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userId: 'test', message: 'Say hello' })
+                });
+                const data = await res.json();
+                document.getElementById('result').innerHTML = `<pre>Gemini Response: ${data.response}</pre>`;
+            } catch (err) {
+                document.getElementById('result').innerHTML = `<pre>Gemini Error: ${err.message}</pre>`;
+            }
+        }
+    </script>
+</body>
+</html>
